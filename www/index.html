@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>MediaSync Mobile</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            padding-bottom: 70px;
+        }
+
+        .tab-section {
+            display: none;
+        }
+
+            .tab-section.active {
+                display: block;
+            }
+
+        .media-thumb {
+            height: 120px;
+            object-fit: cover;
+            width: 100%;
+            border-radius: 6px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-top: 1px solid #ddd;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container py-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0 fw-bold">📱 MediaSync</h5>
+            <span id="connectionBadge" class="badge bg-secondary">Not Connected</span>
+        </div>
+
+        <!-- TAB 1: PAIRING & SETUP -->
+        <div id="tab-connect" class="tab-section active">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold">1. Laptop Server Connection</h6>
+                    <div class="mb-2">
+                        <label class="form-label small text-muted">Laptop URL (e.g., http://192.168.1.200:5000)</label>
+                        <div class="input-group">
+                            <input type="url" id="serverUrlInput" class="form-control" placeholder="http://192.168.1.x:5000">
+                            <button class="btn btn-outline-primary" id="btnScanQr">📷 Scan QR</button>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Assigned Device Name (Folder Name)</label>
+                        <input type="text" id="deviceNameInput" class="form-control" placeholder="e.g., My_Android_Phone">
+                    </div>
+
+                    <button class="btn btn-primary w-100" id="btnConnect">Connect & Allocate Folder</button>
+                    <div id="connectMsg" class="mt-2 small"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: AUTOMATIC FULL SYNC & CLEANUP -->
+        <div id="tab-sync" class="tab-section">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold mb-0">⚡ Sync Controls</h6>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="chkAutoSync" checked>
+                            <label class="form-check-label small fw-bold" for="chkAutoSync">Auto-Sync</label>
+                        </div>
+                    </div>
+                    <p class="small text-muted mb-3">Choose which items to sync automatically to your laptop:</p>
+
+                    <!-- Individual Category Toggles -->
+                    <div class="list-group mb-3 text-start">
+                        <label class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>📇 Contacts</span>
+                            <input class="form-check-input me-1" type="checkbox" id="chkSyncContacts" checked>
+                        </label>
+                        <label class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>🖼️ Photos & Videos</span>
+                            <input class="form-check-input me-1" type="checkbox" id="chkSyncMedia" checked>
+                        </label>
+                        <label class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>📄 Documents & Downloads</span>
+                            <input class="form-check-input me-1" type="checkbox" id="chkSyncDocs" checked>
+                        </label>
+                    </div>
+
+                    <button class="btn btn-success btn-lg w-100 mb-2" id="btnStartSync">🔄 Sync Enabled Items Now</button>
+                    <button class="btn btn-outline-danger w-100 mb-2" id="btnFreeUpSpace">🧹 Free Up Phone Space</button>
+                    <div id="syncProgressBox" class="d-none mt-3 text-center">
+                        <div class="progress mb-2" style="height: 20px;">
+                            <div id="syncProgressBar" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%;">0%</div>
+                        </div>
+                        <small id="syncStatusText" class="text-muted">Idle</small>
+                    </div>
+                </div>
+            </div>
+
+            <div id="syncLog" class="small text-muted bg-white p-2 rounded border" style="max-height: 260px; overflow-y: auto;"></div>
+        </div>
+
+        <!-- TAB 3: BROWSE ALLOCATED LAPTOP FOLDER -->
+        <div id="tab-laptop" class="tab-section">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-bold mb-0">Laptop Folder: <span id="lblFolderName">-</span></h6>
+                <button class="btn btn-sm btn-outline-secondary" id="btnRefreshLaptop">↻ Refresh</button>
+            </div>
+            <div id="laptopGalleryGrid" class="row g-2"></div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav d-flex justify-content-around py-2">
+        <button class="btn btn-link text-decoration-none fw-bold nav-btn" data-target="tab-connect">⚙️ Setup</button>
+        <button class="btn btn-link text-decoration-none fw-bold nav-btn" data-target="tab-sync">☁️ Sync</button>
+        <button class="btn btn-link text-decoration-none fw-bold nav-btn" data-target="tab-laptop">📁 Laptop Files</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

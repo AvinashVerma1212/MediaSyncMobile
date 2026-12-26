@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MediaSync</string>
+    <string name="title_activity_main">MediaSync</string>
+    <string name="package_name">com.mediasync.app</string>
+    <string name="custom_url_scheme">com.mediasync.app</string>
+</resources>
